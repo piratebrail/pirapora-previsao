@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão solar — Conj. Pirapora 2</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Previsão de geração solar do Conj. Pirapora 2</h1>
+  <p class="sub">Usina fotovoltaica em Pirapora (MG), código ONS <code>CJU_MGCPIR</code>. Modelo do trabalho de
+  Laboratório Integrado VII (ENGC55/UFBA), congelado em 14/11/2026, com dados públicos. Atualizado todo dia.</p>
+  <p class="sub" id="atualizado"></p>
+</header>
+
+<main>
+<section>
+  <h2>Amanhã</h2>
+  <div class="cartoes" id="cartoes"></div>
+  <canvas id="g_amanha" height="110"></canvas>
+  <p class="nota">Linha: potência prevista pelo Gradient Boosting com a previsão meteorológica ECMWF IFS 0,25°
+  (Open-Meteo). Faixa: 80% dos casos esperados (p10–p90), calibrada nos erros da validação de 2024.
+  Tracejado: modelo físico com seguidor solar.</p>
+  <label>Ver emissão de <select id="sel_emissao"></select></label>
+</section>
+
+<section>
+  <h2>Previsto × verificado</h2>
+  <label>Dia <select id="sel_dia"></select></label>
+  <canvas id="g_verif" height="110"></canvas>
+  <p class="nota">Barras cinza: geração medida pelo ONS. Horas em vermelho tiveram restrição de operação
+  (corte) do ONS, então a geração medida fica abaixo do que a usina poderia gerar. O ONS publica os dados com
+  atraso de alguns dias. Dias marcados "arquivo" foram reconstituídos com a previsão emitida 24 h antes
+  (Open-Meteo Previous Runs), antes de o site existir.</p>
+  <div id="placar"></div>
+</section>
+
+<section>
+  <h2>Próximas semanas: clima típico</h2>
+  <canvas id="g_clima" height="90"></canvas>
+  <p class="nota">Sem previsão meteorológica útil além de poucos dias, o modelo usa o que é típico da época do
+  ano: faixa p10–p90 da energia diária no treino 2018–2023.</p>
+</section>
+
+<section>
+  <h2>Resultados do trabalho (teste cego)</h2>
+  <p>O modelo foi escolhido com 2018–2024 e testado uma única vez em 2025 e em jan–nov/2026, dados que ele
+  nunca viu. Erro médio absoluto horário (MAE, MW) nas horas sem corte:</p>
+  <div id="tab_metricas"></div>
+  <canvas id="g_teste" height="90"></canvas>
+  <p class="nota">Energia diária de 2025 nos dias sem corte: medida × prevista na véspera.</p>
+</section>
+
+<section class="sobre">
+  <h2>Sobre e limitações</h2>
+  <ul>
+    <li>A previsão depende da previsão meteorológica. Em dias de nuvens variáveis (estação chuvosa) o erro cresce
+    e a persistência (repetir ontem) pode ganhar do modelo, como no placar acima.</li>
+    <li>O alvo é a geração disponível. O corte do ONS cresceu muito desde 2024 e não é previsto aqui.</li>
+    <li>O modelo não é retreinado: tudo roda com os arquivos congelados, conferidos por SHA-256.</li>
+    <li>Equipe: Danilo Figueiredo, Henrique Azoubel e Mateus Bastos. Código:
+    <a href="https://github.com/piratebrail/pirapora-previsao">github.com/piratebrail/pirapora-previsao</a>.</li>
+    <li>Dados: ONS, dados abertos (CC BY). <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+    (CC BY 4.0), modelo ECMWF IFS. O treino usou medições do INMET (estação A545), que não são publicadas aqui.</li>
+  </ul>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

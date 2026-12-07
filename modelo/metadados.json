@@ -1,0 +1,45 @@
+{
+ "modelo": "HistGradientBoostingRegressor",
+ "treino": "09/2018-12/2023, horas diurnas com alvo válido",
+ "variaveis": [
+  "ghi_wm2",
+  "ghi_ant",
+  "ghi_post",
+  "temp_c",
+  "cos_zenital",
+  "ghi_ceu_claro_wm2",
+  "indice_claridade",
+  "hora_sen",
+  "hora_cos",
+  "doy_sen",
+  "doy_cos"
+ ],
+ "hiperparametros": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 15
+ },
+ "semente": 42,
+ "sha256_joblib": "94d5fd84747ff473bfc21ad45bc7f53ddfc5f6f8ca63cda5e6848f3c6171dc71",
+ "fisico_seguidor": {
+  "k_mw_por_wm2": 0.35795594324207247,
+  "pmax_mw": 276.8757325117957,
+  "gamma_por_c": -0.0041,
+  "noct_c": 45.0,
+  "geometria": {
+   "montagem": "seguidor",
+   "gcr": 0.4
+  },
+  "albedo": 0.2
+ },
+ "modelo_meteorologico": "ecmwf_ifs025",
+ "horizontes_previsao_dias": [
+  1,
+  2
+ ],
+ "versoes": {
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.3",
+  "pandas": "3.0.1",
+  "scipy": "1.18.1"
+ }
+}
